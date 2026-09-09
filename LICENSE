@@ -1,0 +1,62 @@
+저작자 표시 필수 라이선스 (Attribution-Required License)
+
+Copyright (c) 2026 여광재 (온양고등학교) / Yeo Gwangjae (Onyang High School)
+
+────────────────────────────────────────────────────────────────────────
+한국어
+────────────────────────────────────────────────────────────────────────
+
+이 소프트웨어와 관련 문서(이하 "소프트웨어")의 사본을 취득하는 모든 사람에게, 아래
+[필수 조건]을 준수하는 한, 소프트웨어를 사용·복사·수정·병합·게시·배포하고 2차적
+저작물을 작성하며 사본을 제공할 수 있는 권한을 무상으로 허가합니다.
+
+[필수 조건 — 저작자 표시 유지]
+
+1. 소프트웨어 또는 그로부터 파생된 저작물을 실행하여 제공하는 모든 사용자 화면
+   (웹/앱 UI)에 "powered by 여광재(온양고등학교)" 표시를 사용자가 볼 수 있도록
+   유지해야 합니다. 이 표시를 제거·은닉하거나 실질적으로 알아볼 수 없게 만들어서는
+   안 됩니다.
+
+2. 소스 코드 배포본과 문서(README 등)에는 이 라이선스 전문과 위 저작권 표시를
+   그대로 포함해야 합니다.
+
+3. 위 저작자 표시나 이 라이선스 고지를 제거·변경하는 것은 본 라이선스 위반이며,
+   위반하는 즉시 본 라이선스로 부여된 모든 권한이 자동으로 소멸합니다.
+
+위 조건을 지키는 한, 상업적 목적을 포함해 자유롭게 사용할 수 있습니다.
+
+본 소프트웨어는 상품성, 특정 목적 적합성, 비침해에 대한 보증을 포함하여 명시적이든
+묵시적이든 어떠한 종류의 보증도 없이 "있는 그대로(AS IS)" 제공됩니다. 저작자는
+소프트웨어의 사용으로 발생하는 어떠한 청구·손해·책임에 대해서도 책임지지 않습니다.
+
+────────────────────────────────────────────────────────────────────────
+English
+────────────────────────────────────────────────────────────────────────
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation (the "Software"), to use, copy,
+modify, merge, publish, distribute, and create derivative works of the
+Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following mandatory conditions:
+
+MANDATORY CONDITION — ATTRIBUTION MUST BE PRESERVED
+
+1. Any user-facing interface (web/app UI) of the Software or of any work
+   derived from it MUST keep the notice "powered by 여광재(온양고등학교)"
+   visible to end users. This notice must not be removed, hidden, or made
+   effectively unrecognizable.
+
+2. Distributions of source code and documentation (including the README) MUST
+   retain this entire license and the above copyright notice.
+
+3. Removing or altering the attribution notice or this license constitutes a
+   breach of this license, and all rights granted herein terminate
+   automatically upon such breach.
+
+Subject to the above, the Software may be used freely, including commercially.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE
+USE OF THE SOFTWARE.
