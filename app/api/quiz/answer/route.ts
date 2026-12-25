@@ -47,7 +47,8 @@ export async function POST(request: Request) {
 
   // [보안] 정답은 채점에만 쓰이며 절대 응답에 담기지 않는다. 위에서 접근 권한이 검증된 문항에 한해
   // service-role로 정답만 서버에서 읽는다 (학생 세션으로는 정답을 읽을 수 없음).
-  const { data: answerRow } = await createAdminClient()
+  const admin = createAdminClient();
+  const { data: answerRow } = await admin
     .from("quiz_questions")
     .select("answer, teacher_id")
     .eq("id", question.id)
@@ -98,6 +99,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: message }, { status: 502 });
   }
 
+  // [보안] 학생 세션으로는 quiz_attempts에 INSERT할 수 없다(0017) — 허용하면 학생이 is_correct를 직접
+  // 정해 넣을 수 있다. 그래서 위에서 접근 권한이 검증된 문항과 세션의 학생 id로만, 서버가 채점한 결과를
+  // service-role로 기록한다. mastery 계산이 이 시도를 반영하도록 다음 문항을 고르기 전에 저장하고,
+  // 저장에 실패하면 개념 설명 캐시를 건드리기 전에 중단해 학생이 다시 제출할 수 있게 한다.
+  const { error: attemptError } = await admin.from("quiz_attempts").insert({
+    question_id: question.id,
+    student_id: session.userId,
+    class_id: question.class_id,
+    submitted_answer: body.submittedAnswer,
+    is_correct: isCorrect,
+    difficulty_at_attempt: currentDifficulty,
+    ai_feedback: feedback,
+  });
+  if (attemptError) {
+    console.error("quiz_attempts insert failed", attemptError.code, attemptError.message);
+    return NextResponse.json({ error: "풀이 저장에 실패했습니다. 잠시 후 다시 제출해주세요." }, { status: 500 });
+  }
+
   // 오답 개념 설명 캐시: 정답이면 캐시 삭제(다음에 또 틀리면 재생성), 오답이고 캐시가 없으면 1회 생성.
   let conceptExplanation: string | null = null;
   if (question.concept_keyword) {
@@ -137,17 +156,6 @@ export async function POST(request: Request) {
   }
 
   const nextDifficulty = clampDifficulty(currentDifficulty + (isCorrect ? 1 : -1));
-
-  // mastery 계산이 방금 이 시도를 반영하도록, 다음 문항을 고르기 전에 먼저 기록한다.
-  await supabase.from("quiz_attempts").insert({
-    question_id: question.id,
-    student_id: session.userId,
-    class_id: question.class_id,
-    submitted_answer: body.submittedAnswer,
-    is_correct: isCorrect,
-    difficulty_at_attempt: currentDifficulty,
-    ai_feedback: feedback,
-  });
 
   // 이번 회차에 이미 푼 문항들(현재 문항 포함)을 제외한다.
   const attemptedIds = Array.from(new Set([...(body.attemptedIds ?? []), question.id]));
