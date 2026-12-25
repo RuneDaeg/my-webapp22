@@ -19,11 +19,12 @@ export default async function QuizClassPage({ params }: { params: Promise<{ clas
 
   if (!enrollment) notFound();
 
+  // [보안] 학생은 quiz_questions 테이블(정답 포함)을 직접 못 읽는다(0014) — 정답이 빠지고 공개 문항만
+  // 담긴 student_quiz_questions 뷰를 쓴다.
   const { data: questions } = await supabase
-    .from("quiz_questions")
+    .from("student_quiz_questions")
     .select("id, unit")
-    .eq("class_id", classId)
-    .eq("status", "published");
+    .eq("class_id", classId);
 
   const masteredIds = await getMasteredQuestionIds(
     supabase,
