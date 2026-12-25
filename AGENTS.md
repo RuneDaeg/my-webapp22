@@ -85,6 +85,8 @@ Google Gemini. 자세한 설정/실행 방법은 [README.md](README.md) 참고.
   (classes ↔ class_enrollments 상호 참조 때문에 필요했음).
 - **다른 역할에게 제한된 데이터를 보여주는 뷰는 `security_invoker`를 켜면 안 된다.** 켜면 학생이 조회할
   때 기저 테이블의 RLS(교사만 허용 등)가 그대로 적용되어 아무 것도 안 보인다. 예: `student_grading_results`.
+  대신 이런 뷰는 RLS 없이 **쓰기도 통과**할 수 있으니(Supabase 기본 권한), 만들 때마다 `revoke all ... from anon,
+  authenticated` 후 `grant select`만 준다(0018).
 - **`getSession()`은 `React.cache()`로 감싸져 있다** — 레이아웃과 페이지가 각각 호출해도 요청당 Supabase
   호출은 한 번만 나간다. 이 패턴을 깨지 않도록 주의.
 - **Vercel 서버리스 함수 리전은 `bom1`(뭄바이)로 고정**(`vercel.json`) — Supabase 프로젝트도 같은 리전
